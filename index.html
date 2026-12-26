@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneinfoOS — مواصفات وتجربة الهواتف</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0b0f19; color: #f8fafc; min-height: 100vh; padding: 16px; }
+    header { text-align: center; margin-bottom: 20px; }
+    header h1 { font-size: 1.6rem; color: #38bdf8; letter-spacing: 1px; }
+    header p { font-size: 0.9rem; color: #94a3b8; margin-top: 4px; }
+
+    /* قائمة الهواتف */
+    .phone-list { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .phone-btn {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+      padding: 10px 16px; border-radius: 12px; cursor: pointer; font-weight: 600; transition: 0.2s;
+    }
+    .phone-btn.active, .phone-btn:hover { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+    /* حاوية العرض الرئيسية */
+    .main-container {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; max-width: 900px; margin: auto;
+    }
+
+    /* بطاقة المواصفات */
+    .specs-card {
+      background: #1e293b; border-radius: 20px; padding: 20px; width: 100%; max-width: 360px; border: 1px solid #334155;
+    }
+    .specs-card h2 { font-size: 1.3rem; margin-bottom: 4px; }
+    .badge { display: inline-block; font-size: 0.75rem; padding: 3px 10px; border-radius: 20px; background: #0f172a; color: #38bdf8; margin-bottom: 14px; }
+    .spec-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+    .spec-row span:first-child { color: #94a3b8; }
+    .buy-btn {
+      display: block; text-align: center; background: #10b981; color: #022c22; font-weight: bold;
+      text-decoration: none; padding: 12px; border-radius: 12px; margin-top: 16px; transition: 0.2s;
+    }
+    .buy-btn:hover { background: #34d399; }
+
+    /* إطار الهاتف (Launcher) */
+    .phone-frame {
+      width: 300px; height: 600px; background: #000; border-radius: 40px; padding: 10px;
+      border: 4px solid #475569; box-shadow: 0 20px 50px rgba(0,0,0,0.6); position: relative;
+    }
+    .phone-screen {
+      width: 100%; height: 100%; border-radius: 30px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column; justify-content: space-between; transition: background 0.4s ease;
+    }
+    .status-bar {
+      display: flex; justify-content: space-between; padding: 10px 18px; font-size: 0.75rem; font-weight: 600; color: #fff;
+    }
+    .notch {
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      width: 80px; height: 18px; background: #000; border-radius: 12px;
+    }
+    .widget {
+      background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+      margin: 16px 14px; padding: 14px; border-radius: 18px; color: #fff; text-align: center;
+    }
+    .widget .time { font-size: 2.2rem; font-weight: 700; line-height: 1; }
+    .widget .os-label { font-size: 0.8rem; opacity: 0.85; margin-top: 4px; }
+
+    /* شبكة الأيقونات */
+    .apps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 10px 18px; text-align: center;
+    }
+    .app-icon {
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: transform 0.15s;
+    }
+    .app-icon:active { transform: scale(0.9); }
+    .icon-box {
+      width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);
+    }
+    .app-name { font-size: 0.7rem; color: #f1f5f9; }
+
+    /* شريط التطبيقات السفلي */
+    .dock {
+      background: rgba(0,0,0,0.3); backdrop-filter: blur(12px);
+      margin: 10px 12px; padding: 10px; border-radius: 22px; display: flex; justify-content: space-around;
+    }
+    .home-bar { width: 100px; height: 4px; background: rgba(255,255,255,0.6); border-radius: 4px; margin: 0 auto 6px; cursor: pointer; }
+
+    /* نافذة التطبيق المفتوح */
+    .app-modal {
+      position: absolute; inset: 0; background: #0f172a; color: #f8fafc; z-index: 10;
+      display: none; flex-direction: column; padding: 36px 16px 16px; overflow-y: auto;
+    }
+    .app-modal.open { display: flex; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+    .close-btn { background: #ef4444; color: #fff; border: none; padding: 4px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>PhoneinfoOS</h1>
+    <p>اختر هاتفاً لعرض مواصفاته وتجربة واجهته (Launcher)</p>
+  </header>
+
+  <div class="phone-list" id="phoneList"></div>
+
+  <div class="main-container">
+    <!-- إطار الهاتف التفاعلي -->
+    <div class="phone-frame">
+      <div class="phone-screen" id="phoneScreen">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span id="statusTime">12:30</span>
+          <span>5G 🔋 100%</span>
+        </div>
+
+        <div class="widget">
+          <div class="time" id="widgetTime">12:30</div>
+          <div class="os-label" id="widgetOS">ColorOS • Oppo A6 GT 5G</div>
+        </div>
+
+        <div class="apps-grid">
+          <div class="app-icon" onclick="openApp('settings')">
+            <div class="icon-box">⚙️</div>
+            <span class="app-name">الإعدادات</span>
+          </div>
+          <div class="app-icon" onclick="openApp('camera')">
+            <div class="icon-box">📷</div>
+            <span class="app-name">الكاميرا</span>
+          </div>
+          <div class="app-icon" onclick="openApp('cpu')">
+            <div class="icon-box">🚀</div>
+            <span class="app-name">المعالج</span>
+          </div>
+          <div class="app-icon" onclick="openApp('battery')">
+            <div class="icon-box">🔋</div>
+            <span class="app-name">البطارية</span>
+          </div>
+          <div class="app-icon" onclick="openApp('screen')">
+            <div class="icon-box">📱</div>
+            <span class="app-name">الشاشة</span>
+          </div>
+          <div class="app-icon" onclick="openApp('store')">
+            <div class="icon-box">🛒</div>
+            <span class="app-name">المتجر</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="dock">
+            <div class="icon-box" style="width:44px;height:44px;font-size:1.2rem" onclick="openApp('settings')">⚙️</div>
+            <div class="icon-box" style="width:44px;height:44px;font-size:1.2rem" onclick="openApp('camera')">📷</div>
+            <div class="icon-box" style="width:44px;height:44px;font-size:1.2rem" onclick="openApp('store')">🛒</div>
+          </div>
+          <div class="home-bar" onclick="closeApp()" title="العودة للرئيسية"></div>
+        </div>
+
+        <!-- شاشة التطبيق المفتوح -->
+        <div class="app-modal" id="appModal">
+          <div class="modal-header">
+            <h3 id="modalTitle">التطبيق</h3>
+            <button class="close-btn" onclick="closeApp()">إغلاق ✕</button>
+          </div>
+          <div id="modalBody" style="font-size:0.9rem; line-height:1.7;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- بطاقة المواصفات -->
+    <div class="specs-card" id="specsCard"></div>
+  </div>
+
+  <script>
+    let phones = [];
+    let currentPhone = null;
+
+    async function loadPhones() {
+      const res = await fetch('phones.json');
+      phones = await res.json();
+      renderList();
+      selectPhone(0);
+    }
+
+    function renderList() {
+      const list = document.getElementById('phoneList');
+      list.innerHTML = phones.map((p, i) => `
+        <button class="phone-btn ${i === 0 ? 'active' : ''}" onclick="selectPhone(${i}, this)">${p.name}</button>
+      `).join('');
+    }
+
+    function selectPhone(index, btnEl) {
+      currentPhone = phones[index];
+      closeApp();
+      document.querySelectorAll('.phone-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      document.getElementById('phoneScreen').style.background = currentPhone.wallpaper;
+      document.getElementById('widgetOS').textContent = `${currentPhone.osName} • ${currentPhone.name}`;
+
+      document.getElementById('specsCard').innerHTML = `
+        <h2>${currentPhone.name}</h2>
+        <span class="badge">${currentPhone.brand} • ${currentPhone.osName}</span>
+        <div class="spec-row"><span>المعالج</span><strong>${currentPhone.cpu}</strong></div>
+        <div class="spec-row"><span>الرام</span><strong>${currentPhone.ram}</strong></div>
+        <div class="spec-row"><span>التخزين</span><strong>${currentPhone.storage}</strong></div>
+        <div class="spec-row"><span>الشاشة</span><strong>${currentPhone.screen}</strong></div>
+        <div class="spec-row"><span>الكاميرا</span><strong>${currentPhone.camera}</strong></div>
+        <div class="spec-row"><span>البطارية</span><strong>${currentPhone.battery}</strong></div>
+        <a class="buy-btn" href="${currentPhone.buyLink}" target="_blank">شراء بأفضل سعر 🛒</a>
+      `;
+    }
+
+    function openApp(type) {
+      const modal = document.getElementById('appModal');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+      if (!currentPhone) return;
+
+      if (type === 'settings') {
+        title.textContent = '⚙️ حول الهاتف';
+        body.innerHTML = `
+          <p><strong>الجهاز:</strong> ${currentPhone.name}</p>
+          <p><strong>النظام:</strong> ${currentPhone.osName}</p>
+          <p><strong>المعالج:</strong> ${currentPhone.cpu}</p>
+          <p><strong>الذاكرة:</strong> ${currentPhone.ram} RAM</p>
+          <p><strong>التخزين:</strong> ${currentPhone.storage}</p>
+        `;
+      } else if (type === 'camera') {
+        title.textContent = '📷 الكاميرا';
+        body.innerHTML = `<p style="text-align:center; padding:30px 10px; background:#000; border-radius:12px;">معاينة الكاميرا<br><br><strong>${currentPhone.camera}</strong></p>`;
+      } else if (type === 'cpu') {
+        title.textContent = '🚀 الأداء والمعالج';
+        body.innerHTML = `<p>يعمل الهاتف بمعالج:</p><p style="font-size:1.1rem; color:#38bdf8; margin-top:8px;"><strong>${currentPhone.cpu}</strong></p>`;
+      } else if (type === 'battery') {
+        title.textContent = '🔋 البطارية';
+        body.innerHTML = `<p>سعة وسرعة الشحن:</p><p style="font-size:1.1rem; color:#10b981; margin-top:8px;"><strong>${currentPhone.battery}</strong></p>`;
+      } else if (type === 'screen') {
+        title.textContent = '📱 الشاشة';
+        body.innerHTML = `<p>مواصفات العرض:</p><p style="font-size:1.1rem; color:#f59e0b; margin-top:8px;"><strong>${currentPhone.screen}</strong></p>`;
+      } else if (type === 'store') {
+        title.textContent = '🛒 المتجر';
+        body.innerHTML = `<p>اطلب <strong>${currentPhone.name}</strong> الآن:</p><a class="buy-btn" href="${currentPhone.buyLink}" target="_blank">الانتقال للمتجر</a>`;
+      }
+      modal.classList.add('open');
+    }
+
+    function closeApp() {
+      document.getElementById('appModal').classList.remove('open');
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const t = now.toTimeString().slice(0, 5);
+      document.getElementById('statusTime').textContent = t;
+      document.getElementById('widgetTime').textContent = t;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+    loadPhones();
+  </script>
+</body>
+</html>
