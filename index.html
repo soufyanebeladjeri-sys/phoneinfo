@@ -183,6 +183,24 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     td, th { padding: 9px 6px; border-bottom: 1px solid #1e293b; text-align: center; }
     th { color: #38bdf8; }
+        /* واجهة تفاصيل الهاتف (نمط GSMArena) */
+    .phone-header { display: flex; justify-content: space-between; align-items: center; background: #131b2c; border: 1px solid #243247; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; direction: ltr; }
+    .ph-name { font-size: 1.15rem; font-weight: 800; color: #fff; }
+    .ph-compare { background: #38bdf8; color: #0f172a; border: none; border-radius: 99px; padding: 6px 14px; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
+    .ph-hero { display: grid; grid-template-columns: 115px 1fr; gap: 12px; background: #ffffff; color: #0f172a; border-radius: 16px; padding: 12px; margin-bottom: 14px; direction: ltr; align-items: center; }
+    .ph-img-box { width: 100%; height: 150px; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 12px; overflow: hidden; }
+    .ph-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .ph-quick { display: flex; flex-direction: column; gap: 9px; font-size: 0.78rem; }
+    .ph-qitem { display: flex; align-items: center; gap: 8px; }
+    .ph-qitem strong { font-size: 0.9rem; color: #0f172a; display: block; }
+    .ph-qitem span { color: #64748b; font-size: 0.7rem; }
+    .ph-info-title { font-size: 0.95rem; font-weight: 800; color: #38bdf8; margin: 10px 0 8px; direction: ltr; text-align: left; }
+    .spec-acc { background: #131b2c; border: 1px solid #243247; border-radius: 10px; margin-bottom: 6px; overflow: hidden; direction: ltr; }
+    .spec-acc summary { list-style: none; padding: 10px 14px; font-weight: 700; font-size: 0.85rem; color: #f8fafc; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .spec-acc summary::after { content: "▾"; color: #38bdf8; transition: 0.2s; }
+    .spec-acc[open] summary::after { transform: rotate(180deg); }
+    .spec-acc-body { padding: 8px 14px 12px; border-top: 1px solid #1e293b; font-size: 0.82rem; color: #cbd5e1; line-height: 1.5; }
+
   </style>
 </head>
 <body>
