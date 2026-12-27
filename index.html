@@ -478,4 +478,87 @@
         badge.textContent = 'النظام المعروض: ColorOS (واجهة أوبو)';
         widgetOs.textContent = 'ColorOS';
       } else {
-        frame.classList.add('theme-samsung
+                frame.classList.add('theme-samsung');
+        badge.textContent = 'النظام المعروض: Android';
+        widgetOs.textContent = 'Android';
+      }
+
+      goHome();
+      document.getElementById('lockScreen').classList.remove('unlocked');
+    }
+
+    function unlockPhone() { document.getElementById('lockScreen').classList.add('unlocked'); }
+    function toggleControlCenter() { document.getElementById('controlCenter').classList.toggle('open'); }
+    function setBrightness(val) { document.getElementById('screen').style.filter = `brightness(${val}%)`; }
+    function goHome() {
+      document.getElementById('appWindow').classList.remove('open');
+      document.getElementById('controlCenter').classList.remove('open');
+    }
+
+    function openApp(app) {
+      const win = document.getElementById('appWindow');
+      if (app === 'settings') {
+        const specs = Object.entries(currentPhone || {})
+          .map(([k, v]) => `<div class="spec-row"><span class="spec-label">${k}</span><span>${v}</span></div>`)
+          .join('');
+        win.innerHTML = `<div class="app-header">⚙️ حول الهاتف</div>${specs}`;
+      } else if (app === 'camera') {
+        win.innerHTML = `
+          <div class="app-header">📷 الكاميرا</div>
+          <div style="flex:1; background:#000; border-radius:16px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:20px;">
+            <span style="font-size:0.85rem; color:#94a3b8;">${currentPhone.camera || 'كاميرا احترافية'}</span>
+            <div style="font-size:3rem; opacity:0.3;">🎯</div>
+            <div style="display:flex; gap:10px;">
+              <span style="background:#334155; padding:4px 10px; border-radius:99px; font-size:0.75rem;">0.5x</span>
+              <span style="background:#f59e0b; color:#000; padding:4px 10px; border-radius:99px; font-size:0.75rem; font-weight:bold;">1x</span>
+              <span style="background:#334155; padding:4px 10px; border-radius:99px; font-size:0.75rem;">3x</span>
+            </div>
+          </div>`;
+      } else if (app === 'calc') {
+        win.innerHTML = `
+          <div class="app-header">🧮 الآلة الحاسبة</div>
+          <div class="calc-display" id="calcDisp">0</div>
+          <div class="calc-grid">
+            <button class="calc-btn" onclick="calcPress('7')">7</button>
+            <button class="calc-btn" onclick="calcPress('8')">8</button>
+            <button class="calc-btn" onclick="calcPress('9')">9</button>
+            <button class="calc-btn op" onclick="calcPress('/')">÷</button>
+            <button class="calc-btn" onclick="calcPress('4')">4</button>
+            <button class="calc-btn" onclick="calcPress('5')">5</button>
+            <button class="calc-btn" onclick="calcPress('6')">6</button>
+            <button class="calc-btn op" onclick="calcPress('*')">×</button>
+            <button class="calc-btn" onclick="calcPress('1')">1</button>
+            <button class="calc-btn" onclick="calcPress('2')">2</button>
+            <button class="calc-btn" onclick="calcPress('3')">3</button>
+            <button class="calc-btn op" onclick="calcPress('-')">−</button>
+            <button class="calc-btn" onclick="calcPress('C')">C</button>
+            <button class="calc-btn" onclick="calcPress('0')">0</button>
+            <button class="calc-btn op" onclick="calcPress('=')">=</button>
+            <button class="calc-btn op" onclick="calcPress('+')">+</button>
+          </div>`;
+      } else if (app === 'dialer') {
+        win.innerHTML = `
+          <div class="app-header">📞 الهاتف</div>
+          <div style="text-align:center; padding:40px 0; font-size:1.3rem; color:#94a3b8;">
+            واجهة اتصال تفاعلية<br><span style="font-size:0.9rem;">${currentPhone.name || ''}</span>
+          </div>`;
+      }
+      win.classList.add('open');
+    }
+
+    let calcExpr = '';
+    function calcPress(val) {
+      const disp = document.getElementById('calcDisp');
+      if (val === 'C') { calcExpr = ''; disp.textContent = '0'; return; }
+      if (val === '=') {
+        try { calcExpr = String(eval(calcExpr)); disp.textContent = calcExpr; }
+        catch { disp.textContent = 'خطأ'; calcExpr = ''; }
+        return;
+      }
+      calcExpr += val;
+      disp.textContent = calcExpr;
+    }
+  </script>
+</body>
+</html>
+
