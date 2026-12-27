@@ -9,6 +9,69 @@
     "img_3d": "https://p.turbosquid.com/ts-thumb/hn/ILckEM/Tc/black01/jpg/1705800433/1920x1080/fit_q87/bd0677d3e4435aaad2708dc8140eba15b5a60a2e/black01.jpg"
   },
   {
+    "name": "iPhone 15 Pro",
+    "ui": "iOS 18",
+    "camera": "48MP Pro Camera",
+    "chip": "A17 Pro",
+    "battery": "3274mAh",
+    "img_real": "https://media.512pixels.net/wp-content/uploads/2023/12/iphone-15-pro-max-natural.jpg",
+    "img_3d": "https://media.512pixels.net/wp-content/uploads/2023/12/iphone-15-pro-max-natural.jpg"
+  },
+  {
+    "name": "Huawei Pura 70 Ultra",
+    "ui": "EMUI 14.2 / HarmonyOS",
+    "camera": "50MP Retractable Camera",
+    "chip": "Kirin 9010",
+    "battery": "5200mAh",
+    "img_real": "",
+    "img_3d": ""
+  },
+  {
+    "name": "Xiaomi 14 Ultra",
+    "ui": "HyperOS 2",
+    "camera": "50MP Leica Quad",
+    "chip": "Snapdragon 8 Gen 3",
+    "battery": "5300mAh",
+    "img_real": "",
+    "img_3d": ""
+  },
+  {
+    "name": "Sony Xperia 1 VI",
+    "ui": "Android 15 (Xperia UI)",
+    "camera": "48MP Exmor T",
+    "chip": "Snapdragon 8 Gen 3",
+    "battery": "5000mAh",
+    "img_real": "",
+    "img_3d": ""
+  },
+  {
+    "name": "Honor Magic6 Pro",
+    "ui": "MagicOS 9",
+    "camera": "180MP Periscope Telephoto",
+    "chip": "Snapdragon 8 Gen 3",
+    "battery": "5600mAh",
+    "img_real": "",
+    "img_3d": ""
+  },
+  {
+    "name": "OnePlus 13",
+    "ui": "OxygenOS 15",
+    "camera": "50MP Hasselblad Triple",
+    "chip": "Snapdragon 8 Elite",
+    "battery": "6000mAh",
+    "img_real": "",
+    "img_3d": ""
+  },
+  {
+    "name": "Motorola Edge 50 Ultra",
+    "ui": "Hello UI (Android 15)",
+    "camera": "50MP + 64MP Periscope",
+    "chip": "Snapdragon 8s Gen 3",
+    "battery": "4500mAh",
+    "img_real": "",
+    "img_3d": ""
+  },
+  {
     "name": "Oppo A6 GT 5G",
     "ui": "ColorOS 15",
     "camera": "50MP AI Camera",
@@ -18,12 +81,21 @@
     "img_3d": "https://brothers-phone.com/wp-content/uploads/2026/01/oppo-a6-gt-2.jpg"
   },
   {
-    "name": "iPhone 15 Pro",
-    "ui": "iOS 18",
-    "camera": "48MP Pro Camera",
-    "chip": "A17 Pro",
-    "battery": "3274mAh",
-    "img_real": "https://media.512pixels.net/wp-content/uploads/2023/12/iphone-15-pro-max-natural.jpg",
-    "img_3d": "https://media.512pixels.net/wp-content/uploads/2023/12/iphone-15-pro-max-natural.jpg"
+    "name": "Google Pixel 9 Pro",
+    "ui": "Pixel UI (Android 15)",
+    "camera": "50MP Triple AI Camera",
+    "chip": "Google Tensor G4",
+    "battery": "4700mAh",
+    "img_real": "",
+    "img_3d": ""
+  },
+  {
+    "name": "Vivo X200 Pro",
+    "ui": "Funtouch OS 15",
+    "camera": "200MP ZEISS APO",
+    "chip": "Dimensity 9400",
+    "battery": "6000mAh",
+    "img_real": "",
+    "img_3d": ""
   }
 ]
