@@ -482,70 +482,96 @@
     let currentPhone = null;
 
     // قوائم التطبيقات المختلفة لكل ماركة
-        const osApps = {
+             const svgIcons = {
+      // iOS (Apple)
+      ios_settings: `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>`,
+      ios_cam: `<svg viewBox="0 0 24 24" width="30" height="30" fill="#1e293b"><rect x="2" y="6" width="20" height="14" rx="4" fill="#cbd5e1"/><circle cx="12" cy="13" r="4.5" fill="#0f172a"/><circle cx="12" cy="13" r="2" fill="#38bdf8"/><rect x="8" y="3.5" width="8" height="3" rx="1.2" fill="#cbd5e1"/></svg>`,
+      ios_phone: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>`,
+      ios_photos: `<svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="6.5" r="3.5" fill="#f97316" opacity=".88"/><circle cx="17.5" cy="12" r="3.5" fill="#22c55e" opacity=".88"/><circle cx="12" cy="17.5" r="3.5" fill="#3b82f6" opacity=".88"/><circle cx="6.5" cy="12" r="3.5" fill="#ec4899" opacity=".88"/></svg>`,
+      ios_store: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 4L5 18M12 4l7 14M4 14h16"/></svg>`,
+      ios_safari: `<svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="9.5" fill="#fff"/><polygon points="12,12 16,8 13.2,13.2" fill="#ef4444"/><polygon points="12,12 8,16 10.8,10.8" fill="#64748b"/></svg>`,
+      ios_calc: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><rect x="4" y="3" width="16" height="18" rx="3" fill="#18181b"/><rect x="6.5" y="5.5" width="11" height="4" rx="1" fill="#3f3f46"/><circle cx="8" cy="13" r="1.4" fill="#a1a1aa"/><circle cx="12" cy="13" r="1.4" fill="#a1a1aa"/><circle cx="16" cy="13" r="1.4" fill="#f97316"/><circle cx="8" cy="17" r="1.4" fill="#a1a1aa"/><circle cx="12" cy="17" r="1.4" fill="#a1a1aa"/><circle cx="16" cy="17" r="1.4" fill="#f97316"/></svg>`,
+      ios_maps: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" fill="#22c55e"/><path d="M3 10h18M9 4v16M15 4v16" stroke="#fde047" stroke-width="2"/><circle cx="15" cy="10" r="3" fill="#2563eb" stroke="#fff" stroke-width="1.5"/></svg>`,
+
+      // Samsung (One UI)
+      sam_cam: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="3.2" fill="#fff"/><circle cx="17" cy="6.5" r="1.3" fill="#fff"/></svg>`,
+      sam_gal: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><circle cx="12" cy="8" r="2.5"/><circle cx="16" cy="12" r="2.5"/><circle cx="12" cy="16" r="2.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="12" cy="12" r="1.8" fill="#f43f5e"/></svg>`,
+      sam_store: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`,
+      sam_files: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>`,
+
+      // Generic / Pixel / Oppo / Xiaomi / Huawei
+      gen_gear: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>`,
+      gen_cam: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2"><path d="M4 8h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.5"/></svg>`,
+      gen_shield: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>`,
+      gen_music: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+      gen_calc: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><path d="M8 13h2M14 13h2M8 17h2M14 17h2"/></svg>`,
+      gen_play: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><polygon points="6,4 20,12 6,20"/></svg>`,
+      gen_chrome: `<svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="9" fill="#facc15"/><path d="M12 3a9 9 0 0 1 7.8 4.5H12Z" fill="#ef4444"/><path d="M4.2 7.5A9 9 0 0 0 12 21l3.9-6.7H12Z" fill="#22c55e"/><circle cx="12" cy="12" r="3.6" fill="#2563eb" stroke="#fff" stroke-width="1.5"/></svg>`
+    };
+
+    const osApps = {
       ios: [
-        { name: 'المواصفات', icon: '⚙️', bg: '#64748b', action: 'settings' },
-        { name: 'الكاميرا', icon: '📷', bg: '#1e293b', action: 'camera' },
-        { name: 'الصور', icon: '🌸', bg: '#f8fafc', action: 'demo' },
-        { name: 'App Store', icon: '🅰️', bg: '#2563eb', action: 'demo' },
-        { name: 'Safari', icon: '🧭', bg: '#38bdf8', action: 'demo' },
-        { name: 'الخرائط', icon: '🗺️', bg: '#10b981', action: 'demo' },
-        { name: 'الحاسبة', icon: '🧮', bg: '#f59e0b', action: 'calc' },
-        { name: 'الهاتف', icon: '📞', bg: '#22c55e', action: 'dialer' }
+        { name: 'الإعدادات', icon: svgIcons.ios_settings, bg: 'linear-gradient(#94a3b8,#475569)', action: 'settings' },
+        { name: 'الكاميرا', icon: svgIcons.ios_cam, bg: 'linear-gradient(#334155,#0f172a)', action: 'camera' },
+        { name: 'الصور', icon: svgIcons.ios_photos, bg: '#ffffff', action: 'demo' },
+        { name: 'App Store', icon: svgIcons.ios_store, bg: 'linear-gradient(#38bdf8,#1d4ed8)', action: 'demo' },
+        { name: 'Safari', icon: svgIcons.ios_safari, bg: 'linear-gradient(#60a5fa,#2563eb)', action: 'demo' },
+        { name: 'الخرائط', icon: svgIcons.ios_maps, bg: '#dcfce7', action: 'demo' },
+        { name: 'الحاسبة', icon: svgIcons.ios_calc, bg: '#18181b', action: 'calc' },
+        { name: 'الهاتف', icon: svgIcons.ios_phone, bg: 'linear-gradient(#4ade80,#16a34a)', action: 'dialer' }
       ],
       samsung: [
-        { name: 'المواصفات', icon: '⚙️', bg: '#334155', action: 'settings' },
-        { name: 'Galaxy Store', icon: '🛍️', bg: '#ec4899', action: 'demo' },
-        { name: 'المعرض', icon: '🌺', bg: '#f43f5e', action: 'demo' },
-        { name: 'ملفاتي', icon: '📁', bg: '#f59e0b', action: 'demo' },
-        { name: 'الكاميرا', icon: '📷', bg: '#dc2626', action: 'camera' },
-        { name: 'Health', icon: '💚', bg: '#10b981', action: 'demo' },
-        { name: 'الحاسبة', icon: '🧮', bg: '#0ea5e9', action: 'calc' },
-        { name: 'الهاتف', icon: '📞', bg: '#22c55e', action: 'dialer' }
+        { name: 'الضبط', icon: svgIcons.gen_gear, bg: '#2563eb', action: 'settings' },
+        { name: 'Galaxy Store', icon: svgIcons.sam_store, bg: '#e11d48', action: 'demo' },
+        { name: 'الاستوديو', icon: svgIcons.sam_gal, bg: '#f43f5e', action: 'demo' },
+        { name: 'ملفاتي', icon: svgIcons.sam_files, bg: '#f59e0b', action: 'demo' },
+        { name: 'الكاميرا', icon: svgIcons.sam_cam, bg: '#dc2626', action: 'camera' },
+        { name: 'الحماية', icon: svgIcons.gen_shield, bg: '#059669', action: 'demo' },
+        { name: 'الحاسبة', icon: svgIcons.gen_calc, bg: '#0ea5e9', action: 'calc' },
+        { name: 'الهاتف', icon: svgIcons.ios_phone, bg: '#16a34a', action: 'dialer' }
       ],
       oppo: [
-        { name: 'المواصفات', icon: '⚙️', bg: '#0f766e', action: 'settings' },
-        { name: 'App Market', icon: '🛒', bg: '#10b981', action: 'demo' },
-        { name: 'مدير الهاتف', icon: '🛡️', bg: '#059669', action: 'demo' },
-        { name: 'الألبوم', icon: '🖼️', bg: '#f59e0b', action: 'demo' },
-        { name: 'الكاميرا', icon: '📷', bg: '#1e293b', action: 'camera' },
-        { name: 'الموسيقى', icon: '🎵', bg: '#ef4444', action: 'demo' },
-        { name: 'الحاسبة', icon: '🧮', bg: '#f97316', action: 'calc' },
-        { name: 'الهاتف', icon: '📞', bg: '#22c55e', action: 'dialer' }
+        { name: 'الإعدادات', icon: svgIcons.gen_gear, bg: '#0f766e', action: 'settings' },
+        { name: 'App Market', icon: svgIcons.sam_store, bg: '#10b981', action: 'demo' },
+        { name: 'مدير الهاتف', icon: svgIcons.gen_shield, bg: '#059669', action: 'demo' },
+        { name: 'الألبوم', icon: svgIcons.sam_gal, bg: '#f59e0b', action: 'demo' },
+        { name: 'الكاميرا', icon: svgIcons.gen_cam, bg: '#0f172a', action: 'camera' },
+        { name: 'الموسيقى', icon: svgIcons.gen_music, bg: '#ef4444', action: 'demo' },
+        { name: 'الحاسبة', icon: svgIcons.gen_calc, bg: '#f97316', action: 'calc' },
+        { name: 'الهاتف', icon: svgIcons.ios_phone, bg: '#22c55e', action: 'dialer' }
       ],
       xiaomi: [
-        { name: 'المواصفات', icon: '⚙️', bg: '#52525b', action: 'settings' },
-        { name: 'GetApps', icon: '🛍️', bg: '#f97316', action: 'demo' },
-        { name: 'الحماية', icon: '🛡️', bg: '#10b981', action: 'demo' },
-        { name: 'المعرض', icon: '🌅', bg: '#eab308', action: 'demo' },
-        { name: 'الكاميرا', icon: '📷', bg: '#18181b', action: 'camera' },
-        { name: 'الثيمات', icon: '🎨', bg: '#a855f7', action: 'demo' },
-        { name: 'الحاسبة', icon: '🧮', bg: '#f97316', action: 'calc' },
-        { name: 'الهاتف', icon: '📞', bg: '#22c55e', action: 'dialer' }
+        { name: 'الإعدادات', icon: svgIcons.gen_gear, bg: '#3f3f46', action: 'settings' },
+        { name: 'GetApps', icon: svgIcons.sam_store, bg: '#f97316', action: 'demo' },
+        { name: 'الحماية', icon: svgIcons.gen_shield, bg: '#10b981', action: 'demo' },
+        { name: 'المعرض', icon: svgIcons.sam_gal, bg: '#eab308', action: 'demo' },
+        { name: 'الكاميرا', icon: svgIcons.gen_cam, bg: '#18181b', action: 'camera' },
+        { name: 'الموسيقى', icon: svgIcons.gen_music, bg: '#a855f7', action: 'demo' },
+        { name: 'الحاسبة', icon: svgIcons.gen_calc, bg: '#f97316', action: 'calc' },
+        { name: 'الهاتف', icon: svgIcons.ios_phone, bg: '#22c55e', action: 'dialer' }
       ],
       huawei: [
-        { name: 'المواصفات', icon: '⚙️', bg: '#1e3a8a', action: 'settings' },
-        { name: 'AppGallery', icon: '👜', bg: '#dc2626', action: 'demo' },
-        { name: 'Petal Maps', icon: '📍', bg: '#2563eb', action: 'demo' },
-        { name: 'المعرض', icon: '🌻', bg: '#f59e0b', action: 'demo' },
-        { name: 'الكاميرا', icon: '📷', bg: '#0f172a', action: 'camera' },
-        { name: 'الموسيقى', icon: '🎧', bg: '#ec4899', action: 'demo' },
-        { name: 'الحاسبة', icon: '🧮', bg: '#f59e0b', action: 'calc' },
-        { name: 'الهاتف', icon: '📞', bg: '#22c55e', action: 'dialer' }
+        { name: 'الإعدادات', icon: svgIcons.gen_gear, bg: '#1e3a8a', action: 'settings' },
+        { name: 'AppGallery', icon: svgIcons.sam_store, bg: '#dc2626', action: 'demo' },
+        { name: 'الخرائط', icon: svgIcons.ios_maps, bg: '#2563eb', action: 'demo' },
+        { name: 'المعرض', icon: svgIcons.sam_gal, bg: '#f59e0b', action: 'demo' },
+        { name: 'الكاميرا', icon: svgIcons.gen_cam, bg: '#0f172a', action: 'camera' },
+        { name: 'الموسيقى', icon: svgIcons.gen_music, bg: '#ec4899', action: 'demo' },
+        { name: 'الحاسبة', icon: svgIcons.gen_calc, bg: '#f59e0b', action: 'calc' },
+        { name: 'الهاتف', icon: svgIcons.ios_phone, bg: '#22c55e', action: 'dialer' }
       ],
       pixel: [
-        { name: 'المواصفات', icon: '⚙️', bg: '#4f46e5', action: 'settings' },
-        { name: 'Play Store', icon: '▶️', bg: '#10b981', action: 'demo' },
-        { name: 'Chrome', icon: '🌐', bg: '#3b82f6', action: 'demo' },
-        { name: 'Photos', icon: '🌈', bg: '#f8fafc', action: 'demo' },
-        { name: 'الكاميرا', icon: '📷', bg: '#1e1b4b', action: 'camera' },
-        { name: 'Gmail', icon: '✉️', bg: '#ef4444', action: 'demo' },
-        { name: 'الحاسبة', icon: '🧮', bg: '#8b5cf6', action: 'calc' },
-        { name: 'الهاتف', icon: '📞', bg: '#22c55e', action: 'dialer' }
+        { name: 'الإعدادات', icon: svgIcons.gen_gear, bg: '#4f46e5', action: 'settings' },
+        { name: 'Play Store', icon: svgIcons.gen_play, bg: '#10b981', action: 'demo' },
+        { name: 'Chrome', icon: svgIcons.gen_chrome, bg: '#ffffff', action: 'demo' },
+        { name: 'Photos', icon: svgIcons.ios_photos, bg: '#ffffff', action: 'demo' },
+        { name: 'الكاميرا', icon: svgIcons.gen_cam, bg: '#1e1b4b', action: 'camera' },
+        { name: 'الموسيقى', icon: svgIcons.gen_music, bg: '#ef4444', action: 'demo' },
+        { name: 'الحاسبة', icon: svgIcons.gen_calc, bg: '#8b5cf6', action: 'calc' },
+        { name: 'الهاتف', icon: svgIcons.ios_phone, bg: '#22c55e', action: 'dialer' }
       ]
     };
 
-    function getTimeStr() {
       return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
     }
 
