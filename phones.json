@@ -4,20 +4,26 @@
     "ui": "One UI 7",
     "camera": "200MP Quad Camera",
     "chip": "Snapdragon 8 Gen 3",
-    "battery": "5000mAh"
+    "battery": "5000mAh",
+    "img_real": "https://i.insider.com/65c4f207917a1dae02447572?width=700",
+    "img_3d": "https://p.turbosquid.com/ts-thumb/hn/ILckEM/Tc/black01/jpg/1705800433/1920x1080/fit_q87/bd0677d3e4435aaad2708dc8140eba15b5a60a2e/black01.jpg"
   },
   {
     "name": "Oppo A6 GT 5G",
     "ui": "ColorOS 15",
     "camera": "50MP AI Camera",
     "chip": "Snapdragon 7 Gen 3",
-    "battery": "7000mAh"
+    "battery": "7000mAh",
+    "img_real": "https://brothers-phone.com/wp-content/uploads/2026/01/oppo-a6-gt-2.jpg",
+    "img_3d": "https://brothers-phone.com/wp-content/uploads/2026/01/oppo-a6-gt-2.jpg"
   },
   {
     "name": "iPhone 15 Pro",
     "ui": "iOS 18",
     "camera": "48MP Pro Camera",
     "chip": "A17 Pro",
-    "battery": "3274mAh"
+    "battery": "3274mAh",
+    "img_real": "https://media.512pixels.net/wp-content/uploads/2023/12/iphone-15-pro-max-natural.jpg",
+    "img_3d": "https://media.512pixels.net/wp-content/uploads/2023/12/iphone-15-pro-max-natural.jpg"
   }
 ]
