@@ -387,30 +387,64 @@
       selectPhone(matched[0].name, sel.children[0]);
     }
 
-    function selectPhone(name, el) {
+        function selectPhone(name, el) {
       curPhone = phones.find(p => p.name === name);
       document.querySelectorAll('#phoneSelector .chip-btn').forEach(b => b.classList.remove('active'));
       if (el) el.classList.add('active');
-      document.querySelectorAll('#modeBar .chip-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
-      setView('ui', document.querySelector('#modeBar .chip-btn'));
+      renderPhonePage();
     }
 
-    function setView(mode, el) {
-      if (!curPhone) return;
-      document.querySelectorAll('#modeBar .chip-btn').forEach(b => b.classList.remove('active'));
-      if (el) el.classList.add('active');
-      const t = getTheme(curPhone.ui);
-      const inner = mode === 'ui'
-        ? views[t]()
-        : `<img src="${mode === 'real' ? curPhone.img_real : curPhone.img_3d}" style="width:100%;height:100%;object-fit:contain;border-radius:14px;" />`;
-      document.getElementById('phoneArea').innerHTML = `
-        <div class="phone-wrap">
-          <div class="phone ${t}">
-            <div class="status-bar"><span>14:05</span><div class="${t==='ios'?'ios-island':'punch-hole'}"></div><span>5G 82%</span></div>
-            <div class="screen">${inner}</div>
-          </div>
-        </div>`;
+    function goCompareCurrent() {
+      const idx = phones.findIndex(p => p.name === curPhone?.name);
+      if (idx >= 0) document.getElementById('cmp1').value = idx;
+      showTab('compare');
     }
+
+    function renderPhonePage() {
+      if (!curPhone) return;
+      const p = curPhone;
+      const img = p.img_real || p.img_3d || '';
+      const sections = [
+        ['NETWORK', p.network || 'GSM / HSPA / LTE / 5G'],
+        ['LAUNCH', p.launch || 'Available'],
+        ['BODY', p.body || 'Glass front, sturdy frame'],
+        ['DISPLAY', p.display || '6.7" FHD+ / AMOLED'],
+        ['PLATFORM', `${p.ui || ''} • ${p.chip || ''}`],
+        ['MEMORY', p.memory || '128GB / 256GB'],
+        ['MAIN CAMERA', p.camera || '—'],
+        ['SELFIE CAMERA', p.selfie || '—'],
+        ['SOUND', p.sound || 'Loudspeaker'],
+        ['COMMS', p.comms || 'Wi-Fi, Bluetooth, GPS, USB Type-C'],
+        ['FEATURES', p.features || 'Fingerprint, Sensors'],
+        ['BATTERY', p.battery || '—'],
+        ['MISCELLANEOUS', p.misc || 'Colors & Models']
+      ];
+      document.getElementById('phoneArea').innerHTML = `
+        <div class="phone-header">
+          <div class="ph-name">${p.name}</div>
+          <button class="ph-compare" onclick="goCompareCurrent()">Compare</button>
+        </div>
+        <div class="ph-hero">
+          <div class="ph-img-box">${img ? `<img src="${img}" alt="${p.name}" />` : `<span style="color:#94a3b8;font-size:0.7rem;">No Image</span>`}</div>
+          <div class="ph-quick">
+            <div class="ph-qitem">📱<div><strong>${p.display || '6.7"'}</strong><span>Display</span></div></div>
+            <div class="ph-qitem">📷<div><strong>${p.camera || '—'}</strong><span>Main Camera</span></div></div>
+            <div class="ph-qitem">⚙️<div><strong>${p.chip || '—'}</strong><span>${p.ui || ''}</span></div></div>
+            <div class="ph-qitem">🔋<div><strong>${p.battery || '—'}</strong><span>Battery</span></div></div>
+          </div>
+        </div>
+        <div class="ph-info-title">information de telephone</div>
+        ${sections.map(([title, val], i) => `
+          <details class="spec-acc" ${i < 2 ? 'open' : ''}>
+            <summary>${title}</summary>
+            <div class="spec-acc-body">${val}</div>
+          </details>
+        `).join('')}
+      `;
+    }
+
+      
+    
 
     function renderCompare() {
       if (!phones.length) return;
