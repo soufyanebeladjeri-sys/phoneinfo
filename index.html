@@ -3,105 +3,207 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhoneinfoOS — المحاكي الحقيقي</title>
+  <title>PhoneinfoOS — محاكي الواجهات الحقيقي</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body {
-      background: #090d16; color: #f8fafc; min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; padding: 16px 12px;
-    }
-    h1 { font-size: 1.25rem; color: #38bdf8; margin-bottom: 10px; }
-    .selector { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; }
-    .btn {
-      background: #1e293b; color: #fff; border: 1px solid #334155;
-      padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.82rem;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #090d16; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 14px 8px; }
+    .selector { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+    .btn { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 6px 12px; border-radius: 99px; font-size: 0.78rem; cursor: pointer; }
     .btn.active { background: #38bdf8; color: #0f172a; font-weight: bold; }
-    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-    .tab {
-      background: #0f172a; color: #cbd5e1; border: 1px solid #334155;
-      padding: 5px 12px; border-radius: 10px; font-size: 0.78rem; cursor: pointer;
-    }
-    .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+
     .phone {
-      width: 320px; height: 670px; background: #000; border-radius: 44px;
-      border: 8px solid #334155; overflow: hidden; position: relative;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+      width: 324px; height: 676px; border-radius: 46px; border: 8px solid #1e293b;
+      overflow: hidden; position: relative; box-shadow: 0 28px 65px rgba(0,0,0,0.9);
+      display: flex; flex-direction: column; direction: ltr;
     }
-    .phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .specs-view {
-      position: absolute; inset: 0; background: rgba(9,13,22,0.95);
-      padding: 28px 18px; display: none; flex-direction: column; overflow-y: auto;
-    }
-    .specs-view.open { display: flex; }
-    .spec-row {
-      display: flex; justify-content: space-between; padding: 10px 0;
-      border-bottom: 1px solid #1e293b; font-size: 0.85rem;
-    }
-    .hint {
-      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
-      background: rgba(0,0,0,0.68); color: #fff; padding: 4px 12px;
-      border-radius: 99px; font-size: 0.72rem; white-space: nowrap;
-    }
+    .status-bar { height: 34px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 600; color: #fff; z-index: 20; cursor: pointer; }
+    .ios-island { width: 88px; height: 22px; background: #000; border-radius: 99px; }
+    .punch-hole { width: 11px; height: 11px; background: #000; border-radius: 50%; }
+
+    .screen { flex: 1; padding: 10px 14px 12px; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+
+    /* Widgets */
+    .widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .w-card { border-radius: 20px; padding: 11px 12px; color: #fff; height: 114px; display: flex; flex-direction: column; justify-content: space-between; }
+    .w-label { text-align: center; font-size: 0.65rem; color: #fff; margin-top: 3px; opacity: 0.9; }
+    .w-weather-color { background: linear-gradient(155deg, #2563eb, #60a5fa); }
+    .w-note-color { background: #fdfbf7; color: #1e293b; }
+    .w-weather-ios { background: linear-gradient(160deg, #0f172a, #1e293b); border: 1px solid rgba(255,255,255,0.12); }
+    .w-cal-ios { background: rgba(15,23,42,0.88); border: 1px solid rgba(255,255,255,0.12); }
+
+    /* Search Bar */
+    .oneui-search { background: rgba(255,255,255,0.18); backdrop-filter: blur(14px); border-radius: 99px; padding: 8px 14px; font-size: 0.85rem; color: rgba(255,255,255,0.85); display: flex; justify-content: space-between; margin-bottom: 14px; }
+    .pill-search { align-self: center; background: rgba(255,255,255,0.22); backdrop-filter: blur(12px); border-radius: 99px; padding: 4px 12px; font-size: 0.68rem; color: #fff; margin-top: auto; margin-bottom: 10px; }
+
+    /* Grids */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; }
+    .app { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; position: relative; }
+    .icon { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; font-size: 1.45rem; position: relative; box-shadow: 0 3px 8px rgba(0,0,0,0.22); }
+    .folder { background: rgba(255,255,255,0.25); backdrop-filter: blur(10px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 6px; }
+    .folder i { width: 10px; height: 10px; border-radius: 3px; display: block; }
+    .app span { font-size: 0.63rem; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.75); white-space: nowrap; }
+    .badge-red { position: absolute; top: -4px; right: 2px; background: #ef4444; color: #fff; font-size: 0.6rem; font-weight: bold; min-width: 17px; height: 17px; border-radius: 99px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+
+    /* Dock */
+    .dock { display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 8px; border-radius: 26px; background: rgba(255,255,255,0.22); backdrop-filter: blur(18px); margin-top: 4px; }
+    .dots { display: flex; justify-content: center; gap: 6px; margin-top: auto; padding: 10px 0 4px; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.35); }
+    .dots i.on { background: #fff; }
+
+    /* Themes */
+    .coloros { background: linear-gradient(170deg, #eab308 0%, #78350f 30%, #1e293b 65%, #e2e8f0 90%, #991b1b 100%); }
+    .coloros .icon { border-radius: 15px; }
+
+    .ios { background: linear-gradient(175deg, #c084fc 0%, #7e22ce 25%, #0f172a 60%, #475569 100%); }
+    .ios .icon { border-radius: 13px; }
+
+    .oneui { background: linear-gradient(160deg, #334155 0%, #422006 45%, #1e293b 100%); }
+    .oneui .icon { border-radius: 18px; }
+    .oneui .dock { display: none; }
+
+    /* Modal Specs */
+    .specs-modal { position: absolute; inset: 0; background: rgba(9,13,22,0.96); padding: 40px 18px 20px; display: none; flex-direction: column; z-index: 50; direction: rtl; overflow-y: auto; }
+    .specs-modal.open { display: flex; }
+    .spec-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #1e293b; font-size: 0.85rem; }
+    .close-btn { margin-top: 20px; padding: 10px; border-radius: 99px; border: none; background: #38bdf8; color: #0f172a; font-weight: bold; cursor: pointer; }
   </style>
 </head>
 <body>
-  <h1>PhoneinfoOS — الواجهة الحقيقية</h1>
-  <div class="selector" id="phoneSelector"></div>
-  <div class="tabs">
-    <button class="tab active" onclick="showView('lock', this)">القفل</button>
-    <button class="tab" onclick="showView('home', this)">الرئيسية</button>
-    <button class="tab" onclick="showView('control', this)">التحكم</button>
-    <button class="tab" onclick="showView('specs', this)">المواصفات</button>
-  </div>
-
-  <div class="phone">
-    <img id="screenImg" src="" alt="واجهة الهاتف الحقيقية" onclick="nextView()" />
-    <div class="specs-view" id="specsView"></div>
-    <div class="hint" id="hintText">اضغط على الشاشة للتنقل</div>
+  <div class="selector" id="selector"></div>
+  <div class="phone ios" id="phone">
+    <div class="status-bar" onclick="openSpecs()">
+      <span id="time">1:54</span>
+      <div id="cutout" class="ios-island"></div>
+      <span>5G 72%</span>
+    </div>
+    <div class="screen" id="screen"></div>
+    <div class="specs-modal" id="specs"></div>
   </div>
 
   <script>
-    let phones = [], current = null, currentMode = 'lock';
+    let phones = [], cur = null;
+
+    const miniFolder = (colors) => `<div class="icon folder">${colors.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;
+
+    const views = {
+      coloros: () => `
+        <div class="widgets">
+          <div><div class="w-card w-weather-color"><div style="font-size:0.72rem;font-weight:600">London</div><div style="font-size:2rem;font-weight:300">18°</div><div style="font-size:0.62rem">Mostly cloudy<br>19° / 28°</div></div><div class="w-label">Current weather</div></div>
+          <div><div class="w-card w-note-color"><div style="font-size:0.68rem;color:#64748b">Aug 9</div><div style="font-size:0.9rem;font-weight:700">Hello</div><div style="font-size:0.68rem;color:#475569">Have a nice day</div></div><div class="w-label">Recent note</div></div>
+        </div>
+        <div class="grid">
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">🖌️</div><span>Theme Store</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#22c55e">🛍️</div><span>App Market</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#64748b">⚙️</div><span>Settings</span></div>
+          <div class="app" onclick="openSpecs()">${miniFolder(['#22c55e','#94a3b8','#0f172a','#f97316','#3b82f6','#64748b','#ef4444','#10b981','#38bdf8'])}<span>Tools</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#fff">🌐</div><span>Chrome</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#fff">▶️</div><span>Play Store</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#fff">🔵</div><span>Assistant</span></div>
+          <div class="app" onclick="openSpecs()">${miniFolder(['#3b82f6','#ef4444','#facc15','#ef4444','#f97316','#22c55e','#3b82f6','#eab308','#22c55e'])}<span>Google</span></div>
+        </div>
+        <div class="pill-search">🔍 Search</div>
+        <div class="dock">
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#22c55e">📞</div></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#fff">🌐</div></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#22c55e">💬<span class="badge-red">2</span></div></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#ef4444">🎵</div></div>
+        </div>
+      `,
+      ios: () => `
+        <div class="widgets">
+          <div><div class="w-card w-weather-ios"><div style="font-size:0.7rem;font-weight:600">Bawshar ▸</div><div style="font-size:2rem;font-weight:300">23°</div><div style="font-size:0.62rem;opacity:0.8">Mostly Clear<br>H:31° L:21°</div></div><div class="w-label">Weather</div></div>
+          <div><div class="w-card w-cal-ios"><div style="font-size:0.62rem;color:#ef4444;font-weight:700">MONDAY</div><div style="font-size:1.7rem;font-weight:300">20</div><div style="font-size:0.62rem;border-left:2px solid #ef4444;padding-left:5px">Weekly Develo...<br>1-2PM</div></div><div class="w-label">Calendar</div></div>
+        </div>
+        <div class="grid">
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#22c55e">📹</div><span>FaceTime</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#fff;color:#0f172a;font-weight:700;font-size:1.1rem">20</div><span>Calendar</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#fff">🌸</div><span>Photos</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#1e293b">📷</div><span>Camera</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#0ea5e9">✉️</div><span>Email</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#fef08a">📝</div><span>Notes</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#0f172a">🕒</div><span>Clock</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#9333ea">🎙️</div><span>Podcasts</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#fff">📋</div><span>Reminders</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#000;color:#fff;font-size:0.9rem;font-weight:700">tv</div><span>TV</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#2563eb;color:#fff;font-weight:700">A</div><span>App Store</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#dcfce7">🗺️</div><span>Maps</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#fff">❤️</div><span>Health</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#fef3c7">🏠</div><span>Home</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#0f172a">💳</div><span>Wallet</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#475569">⚙️<span class="badge-red">1</span></div><span>Settings</span></div>
+        </div>
+        <div class="pill-search">🔍 Search</div>
+        <div class="dock">
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#22c55e">📞</div></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#fff">🧭</div></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#22c55e">💬<span class="badge-red">60</span></div></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#f43f5e">🎵</div></div>
+        </div>
+      `,
+      oneui: () => `
+        <div class="oneui-search"><span>Search</span><span>⋮</span></div>
+        <div class="grid" style="gap:18px 8px">
+          <div class="app" onclick="openSpecs()">${miniFolder(['#2563eb','#ef4444','#f59e0b','#10b981','#3b82f6','#64748b','#0ea5e9','#1d4ed8','#6366f1'])}<span>Samsung</span></div>
+          <div class="app" onclick="openSpecs()">${miniFolder(['#3b82f6','#ef4444','#facc15','#22c55e','#f97316','#eab308','#3b82f6','#ef4444','#22c55e'])}<span>Google</span></div>
+          <div class="app" onclick="openSpecs()">${miniFolder(['#0ea5e9','#1d4ed8','#38bdf8'])}<span>Microsoft</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#fff">▶️</div><span>Play Store</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#2563eb;color:#fff;font-weight:800">M</div><span>Members</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#e11d48">🛍️</div><span>Store</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#000;color:#22c55e">🎧</div><span>Spotify</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#16a34a">📞</div><span>Phone</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#e2e8f0">💬</div><span>Messages</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#be123c">📷</div><span>Camera</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#db2777">🌺</div><span>Gallery</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#4f46e5">🕒</div><span>Clock</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#ea580c">👤</div><span>Contacts</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#334155">⚙️</div><span>Settings</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#0d9488;color:#fff;font-weight:700">9</div><span>Calendar</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#4d7c0f;color:#fff">±</div><span>Calculator</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#dc2626">▶️</div><span>YT Music</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#dc2626">📝</div><span>Notes</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#4338ca">🎮</div><span>Gaming Hub</span></div>
+          <div class="app" onclick="openSpecs()"><div class="icon" style="background:#e11d48;color:#fff;font-size:0.75rem;font-weight:800">FREE</div><span>Samsung Free</span></div>
+        </div>
+        <div class="dots"><i></i><i class="on"></i><i></i></div>
+      `
+    };
+
+    function getTheme(ui) {
+      const u = (ui || '').toLowerCase();
+      if (u.includes('ios')) return 'ios';
+      if (u.includes('coloros')) return 'coloros';
+      return 'oneui';
+    }
+
+    function updateTime() {
+      document.getElementById('time').textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: false });
+    }
+    setInterval(updateTime, 1000); updateTime();
+
     fetch('phones.json').then(r => r.json()).then(data => {
       phones = data;
-      document.getElementById('phoneSelector').innerHTML = phones.map((p, i) =>
+      document.getElementById('selector').innerHTML = phones.map((p, i) =>
         `<button class="btn ${i===0?'active':''}" onclick="pick(${i})">${p.name}</button>`
       ).join('');
       pick(0);
     });
 
     function pick(i) {
-      current = phones[i];
+      cur = phones[i];
       document.querySelectorAll('.btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
-      showView('lock', document.querySelectorAll('.tab')[0]);
+      const t = getTheme(cur.ui);
+      document.getElementById('phone').className = 'phone ' + t;
+      document.getElementById('cutout').className = t === 'ios' ? 'ios-island' : 'punch-hole';
+      document.getElementById('screen').innerHTML = views[t]();
+      document.getElementById('specs').classList.remove('open');
     }
 
-    function showView(mode, el) {
-      currentMode = mode;
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      if (el) el.classList.add('active');
-      const img = document.getElementById('screenImg');
-      const specs = document.getElementById('specsView');
-      const hint = document.getElementById('hintText');
-
-      if (mode === 'specs') {
-        specs.innerHTML = `<h3 style="margin-bottom:14px;color:#38bdf8;">${current.name}</h3>` +
-          Object.entries(current).filter(([k]) => !k.startsWith('screen_'))
-            .map(([k, v]) => `<div class="spec-row"><span style="color:#94a3b8">${k}</span><span>${v}</span></div>`).join('');
-        specs.classList.add('open');
-        hint.style.display = 'none';
-      } else {
-        specs.classList.remove('open');
-        hint.style.display = 'block';
-        img.src = current['screen_' + mode] || current.screen_home || '';
-      }
-    }
-
-    function nextView() {
-      const order = ['lock', 'home', 'control', 'specs'];
-      const next = order[(order.indexOf(currentMode) + 1) % order.length];
-      showView(next, document.querySelectorAll('.tab')[order.indexOf(next)]);
+    function openSpecs() {
+      const el = document.getElementById('specs');
+      el.innerHTML = `<h3 style="color:#38bdf8;margin-bottom:12px;">${cur.name}</h3>` +
+        Object.entries(cur).map(([k,v]) => `<div class="spec-row"><span style="color:#94a3b8">${k}</span><span>${v}</span></div>`).join('') +
+        `<button class="close-btn" onclick="document.getElementById('specs').classList.remove('open')">رجوع للواجهة</button>`;
+      el.classList.add('open');
     }
   </script>
 </body>
