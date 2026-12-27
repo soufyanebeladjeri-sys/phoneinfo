@@ -1,21 +1,23 @@
 [
   {
     "name": "Samsung S24 Ultra",
-    "screen_home": "screens/samsung-home.jpg",
-    "screen_lock": "screens/samsung-lock.jpg",
-    "screen_control": "screens/samsung-control.jpg",
+    "ui": "One UI 7",
     "camera": "200MP Quad Camera",
     "chip": "Snapdragon 8 Gen 3",
     "battery": "5000mAh"
   },
   {
     "name": "Oppo A6 GT 5G",
-    "screen_home": "screens/oppo-home.jpg",
-    "screen_lock": "screens/oppo-lock.jpg",
-    "screen_control": "screens/oppo-control.jpg",
+    "ui": "ColorOS 15",
     "camera": "50MP AI Camera",
     "chip": "Snapdragon 7 Gen 3",
-        "battery": "7000mAh"
+    "battery": "7000mAh"
+  },
+  {
+    "name": "iPhone 15 Pro",
+    "ui": "iOS 18",
+    "camera": "48MP Pro Camera",
+    "chip": "A17 Pro",
+    "battery": "3274mAh"
   }
 ]
-
