@@ -3,58 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhoneinfoOS — جرب واجهة الهاتف الحقيقية</title>
+  <title>PhoneinfoOS — محاكي جميع ماركات الهواتف</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: #0f172a;
+      background: #090d16;
       color: #f8fafc;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px;
+      padding: 18px 12px 32px;
     }
-    h1 { font-size: 1.35rem; margin-bottom: 6px; color: #38bdf8; }
+    h1 { font-size: 1.3rem; margin-bottom: 6px; color: #38bdf8; text-align: center; }
     .os-badge {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      margin-bottom: 12px;
       background: #1e293b;
-      padding: 4px 14px;
+      padding: 5px 16px;
       border-radius: 999px;
       border: 1px solid #334155;
     }
     .phone-selector {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      max-width: 720px;
     }
     .phone-btn {
       background: #1e293b;
-      color: #fff;
+      color: #f8fafc;
       border: 1px solid #334155;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
+      font-size: 0.82rem;
       transition: 0.2s;
     }
     .phone-btn.active, .phone-btn:hover {
       background: #38bdf8;
       color: #0f172a;
-      font-weight: bold;
+      font-weight: 700;
+      border-color: #38bdf8;
     }
 
-    /* إطار الهاتف الأساسي */
+    /* إطار الهاتف */
     .phone-frame {
-      width: 325px;
-      height: 670px;
+      width: 330px;
+      height: 680px;
       background: #000;
       border-radius: 48px;
       border: 8px solid #334155;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.75), inset 0 0 0 2px #64748b;
+      box-shadow: 0 28px 65px rgba(0,0,0,0.8), inset 0 0 0 2px #64748b;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -62,11 +65,12 @@
       user-select: none;
       transition: all 0.35s ease;
     }
-
-    /* تخصيص الإطار حسب الشركة */
-    .phone-frame.theme-samsung { border-radius: 26px; border-color: #1f2937; }
-    .phone-frame.theme-oppo { border-radius: 40px; border-color: #334155; }
     .phone-frame.theme-ios { border-radius: 52px; border-color: #475569; }
+    .phone-frame.theme-samsung { border-radius: 24px; border-color: #1f2937; }
+    .phone-frame.theme-oppo { border-radius: 42px; border-color: #334155; }
+    .phone-frame.theme-xiaomi { border-radius: 40px; border-color: #27272a; }
+    .phone-frame.theme-huawei { border-radius: 44px; border-color: #3f3f46; }
+    .phone-frame.theme-pixel { border-radius: 42px; border-color: #52525b; }
 
     /* النوتش / الكاميرا */
     .notch {
@@ -74,132 +78,159 @@
       top: 10px;
       left: 50%;
       transform: translateX(-50%);
-      width: 96px;
-      height: 25px;
-      background: #000;
-      border-radius: 20px;
-      z-index: 50;
-      transition: 0.3s;
-    }
-    .theme-samsung .notch, .theme-oppo .notch {
       width: 14px;
       height: 14px;
-      top: 13px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 60;
+      transition: 0.3s ease;
     }
+    .theme-ios .notch { width: 96px; height: 25px; top: 9px; }
 
-    /* الشاشة الداخلية والخلفيات */
+    /* الشاشة الداخلية والخلفيات الخاصة بكل ماركة */
     .screen {
       flex: 1;
       position: relative;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transition: background 0.4s ease, filter 0.2s;
+      transition: background 0.45s ease, filter 0.2s;
     }
     .theme-ios .screen {
-      background: radial-gradient(circle at 20% 20%, #7c3aed, #1e1b4b 55%, #0f172a);
+      background: radial-gradient(circle at 20% 15%, #9333ea, #312e81 50%, #090d16);
     }
     .theme-samsung .screen {
-      background: linear-gradient(155deg, #0ea5e9, #1d4ed8 45%, #0f172a);
+      background: linear-gradient(160deg, #0ea5e9, #1d4ed8 45%, #0f172a 90%);
     }
     .theme-oppo .screen {
-      background: linear-gradient(145deg, #10b981, #0f766e 40%, #1e293b);
+      background: linear-gradient(145deg, #10b981, #0f766e 45%, #0f172a);
+    }
+    .theme-xiaomi .screen {
+      background: linear-gradient(155deg, #f97316, #b45309 35%, #18181b 85%);
+    }
+    .theme-huawei .screen {
+      background: linear-gradient(150deg, #2563eb, #1e3a8a 45%, #172554 85%);
+    }
+    .theme-pixel .screen {
+      background: linear-gradient(165deg, #a78bfa, #4f46e5 40%, #1e1b4b 90%);
     }
 
     /* شريط الحالة */
     .status-bar {
       height: 42px;
-      padding: 10px 22px 0;
+      padding: 10px 20px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      z-index: 40;
+      z-index: 50;
       cursor: pointer;
       direction: ltr;
     }
 
-    /* ويدجت الطقس/الساعة داخل الشاشة الرئيسية (يظهر في Android/OneUI/ColorOS) */
-    .os-widget {
-      margin: 12px 18px 0;
-      padding: 14px 16px;
-      border-radius: 20px;
-      background: rgba(255,255,255,0.14);
-      backdrop-filter: blur(12px);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .theme-ios .os-widget { display: none; }
-    .widget-time { font-size: 1.8rem; font-weight: 300; }
-    .widget-sub { font-size: 0.75rem; opacity: 0.85; }
-
-    /* شاشة القفل */
-    .lock-screen {
+    /* الشريط الجانبي الذكي (خاص بـ Oppo ColorOS) */
+    .smart-sidebar-handle {
+      display: none;
       position: absolute;
-      inset: 0;
-      background: rgba(15,23,42,0.55);
-      backdrop-filter: blur(10px);
+      right: 0;
+      top: 42%;
+      width: 5px;
+      height: 54px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 6px 0 0 6px;
+      z-index: 45;
+      cursor: pointer;
+    }
+    .theme-oppo .smart-sidebar-handle { display: block; }
+    .smart-sidebar {
+      position: absolute;
+      right: -90px;
+      top: 30%;
+      width: 64px;
+      background: rgba(15,23,42,0.85);
+      backdrop-filter: blur(16px);
+      border-radius: 18px 0 0 18px;
+      padding: 10px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 76px 22px 34px;
-      z-index: 30;
-      transition: transform 0.35s ease;
+      gap: 12px;
+      z-index: 46;
+      transition: right 0.25s ease;
     }
-    .theme-samsung .lock-screen { align-items: flex-start; text-align: right; }
-    .lock-screen.unlocked { transform: translateY(-100%); pointer-events: none; }
-    .lock-time { font-size: 4rem; font-weight: 200; letter-spacing: 2px; line-height: 1; }
-    .theme-ios .lock-time { font-weight: 600; font-size: 4.2rem; }
-    .lock-date { font-size: 0.95rem; opacity: 0.9; margin-top: 8px; }
-    .unlock-btn {
-      align-self: center;
-      background: rgba(255,255,255,0.22);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.35);
-      color: #fff;
-      padding: 10px 26px;
+    .smart-sidebar.open { right: 0; }
+
+    /* الويدجتات الديناميكية حسب النظام */
+    .widget-zone { padding: 10px 16px 4px; z-index: 10; }
+    .ios-widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ios-w-card {
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(14px);
+      border-radius: 20px;
+      padding: 12px;
+      height: 104px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .android-widget {
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .google-search-bar {
+      margin: 10px 16px 4px;
+      background: rgba(255,255,255,0.92);
+      color: #334155;
       border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.9rem;
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     /* شبكة التطبيقات */
     .home-screen {
       flex: 1;
-      padding: 20px 18px 96px;
+      padding: 12px 16px 104px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      grid-auto-rows: 86px;
-      gap: 10px;
+      gap: 12px 8px;
       align-content: start;
+      overflow-y: auto;
     }
     .app-icon {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
-      transition: transform 0.15s;
+      transition: transform 0.14s ease;
     }
-    .app-icon:active { transform: scale(0.9); }
+    .app-icon:active { transform: scale(0.88); }
     .icon-box {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+      font-size: 1.45rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.32);
       transition: border-radius 0.3s;
     }
-    /* شكل الأيقونات يختلف حسب النظام */
     .theme-ios .icon-box { border-radius: 13px; }
-    .theme-samsung .icon-box { border-radius: 20px; }
+    .theme-samsung .icon-box { border-radius: 18px; }
     .theme-oppo .icon-box { border-radius: 50%; }
-    .app-name { font-size: 0.7rem; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+    .theme-xiaomi .icon-box { border-radius: 15px; }
+    .theme-huawei .icon-box { border-radius: 14px; }
+    .theme-pixel .icon-box { border-radius: 50%; filter: saturate(0.85); }
+    .app-name { font-size: 0.68rem; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,0.85); }
 
     /* زر البحث الصغير الخاص بـ iOS */
     .ios-search-pill {
@@ -208,7 +239,7 @@
       bottom: 102px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.22);
       backdrop-filter: blur(12px);
       padding: 4px 14px;
       border-radius: 999px;
@@ -224,16 +255,16 @@
       right: 14px;
       height: 66px;
       background: rgba(255,255,255,0.18);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
       border-radius: 24px;
       display: flex;
       justify-content: space-around;
       align-items: center;
-      padding: 0 8px;
+      padding: 0 6px;
     }
     .theme-samsung .dock { background: transparent; backdrop-filter: none; bottom: 38px; }
 
-    /* شريط التنقل السفلي */
+    /* شريط التنقل */
     .nav-area {
       position: absolute;
       bottom: 0;
@@ -246,55 +277,41 @@
       z-index: 60;
       cursor: pointer;
     }
-    .home-bar {
-      width: 112px;
-      height: 5px;
-      background: rgba(255,255,255,0.88);
-      border-radius: 10px;
-    }
-    .android-nav {
-      display: none;
-      width: 100%;
-      justify-content: space-around;
-      font-size: 1rem;
-      opacity: 0.85;
-      padding-bottom: 4px;
-    }
-    .theme-samsung .home-bar { display: none; }
-    .theme-samsung .android-nav { display: flex; }
+    .home-bar { width: 112px; height: 5px; background: rgba(255,255,255,0.88); border-radius: 10px; }
+    .android-nav { display: none; width: 100%; justify-content: space-around; font-size: 0.95rem; opacity: 0.88; padding-bottom: 4px; }
+    .theme-samsung .home-bar, .theme-huawei .home-bar { display: none; }
+    .theme-samsung .android-nav, .theme-huawei .android-nav { display: flex; }
 
-    /* نافذة التطبيق */
-    .app-window {
+    /* شاشة القفل */
+    .lock-screen {
       position: absolute;
       inset: 0;
-      background: #0f172a;
-      z-index: 20;
-      padding: 46px 16px 38px;
-      overflow-y: auto;
-      display: none;
-      flex-direction: column;
-      animation: openApp 0.2s ease;
-    }
-    .app-window.open { display: flex; }
-    @keyframes openApp {
-      from { transform: scale(0.88); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .app-header {
-      font-size: 1.15rem;
-      font-weight: bold;
-      margin-bottom: 14px;
-      border-bottom: 1px solid #334155;
-      padding-bottom: 8px;
-    }
-    .spec-row {
+      background: rgba(9,13,22,0.52);
+      backdrop-filter: blur(12px);
       display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid #1e293b;
-      font-size: 0.85rem;
+      padding: 80px 22px 36px;
+      z-index: 40;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .spec-label { color: #94a3b8; }
+    .theme-samsung .lock-screen { align-items: flex-start; text-align: right; }
+    .lock-screen.unlocked { transform: translateY(-100%); pointer-events: none; }
+    .lock-time { font-size: 4.1rem; font-weight: 200; letter-spacing: 2px; line-height: 1; }
+    .theme-ios .lock-time, .theme-xiaomi .lock-time { font-weight: 600; }
+    .lock-date { font-size: 0.95rem; opacity: 0.9; margin-top: 8px; }
+    .unlock-btn {
+      align-self: center;
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 10px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
 
     /* مركز التحكم */
     .control-center {
@@ -303,26 +320,69 @@
       left: 0;
       right: 0;
       background: rgba(15,23,42,0.92);
-      backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
       padding: 46px 18px 20px;
-      z-index: 35;
+      z-index: 48;
       transform: translateY(-100%);
       transition: 0.3s ease;
       border-bottom: 1px solid #334155;
     }
     .control-center.open { transform: translateY(0); }
-    .slider-label { font-size: 0.8rem; margin-bottom: 6px; display: block; color: #cbd5e1; }
+    .cc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .cc-tile {
+      background: rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 12px 0;
+      text-align: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .cc-tile.active { background: #38bdf8; color: #0f172a; }
+    .slider-label { font-size: 0.78rem; margin-bottom: 6px; display: block; color: #cbd5e1; }
     input[type="range"] { width: 100%; margin-bottom: 14px; }
+
+    /* نافذة التطبيقات */
+    .app-window {
+      position: absolute;
+      inset: 0;
+      background: #0f172a;
+      z-index: 35;
+      padding: 46px 16px 38px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      animation: openApp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .app-window.open { display: flex; }
+    @keyframes openApp {
+      from { transform: scale(0.86); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .app-header {
+      font-size: 1.12rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 8px;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid #1e293b;
+      font-size: 0.84rem;
+    }
+    .spec-label { color: #94a3b8; }
 
     /* الحاسبة */
     .calc-display {
       background: #1e293b;
-      padding: 16px;
+      padding: 14px;
       text-align: left;
       font-size: 1.8rem;
       border-radius: 12px;
       margin-bottom: 12px;
-      min-height: 60px;
+      min-height: 58px;
       direction: ltr;
     }
     .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; direction: ltr; }
@@ -330,7 +390,7 @@
       background: #334155;
       color: #fff;
       border: none;
-      padding: 16px 0;
+      padding: 15px 0;
       border-radius: 12px;
       font-size: 1.1rem;
       cursor: pointer;
@@ -340,12 +400,12 @@
 </head>
 <body>
 
-  <h1>PhoneinfoOS — جرب واجهة كل هاتف</h1>
+  <h1>PhoneinfoOS — محاكي جميع الماركات</h1>
   <div class="os-badge" id="osBadge">جاري التحميل...</div>
   <div class="phone-selector" id="phoneSelector"></div>
 
   <div class="phone-frame theme-ios" id="phoneFrame">
-    <div class="notch" id="notch"></div>
+    <div class="notch"></div>
 
     <div class="screen" id="screen">
       <div class="status-bar" onclick="toggleControlCenter()" title="اضغط لفتح مركز التحكم">
@@ -353,12 +413,28 @@
         <span>5G 📶 🔋100%</span>
       </div>
 
+      <!-- الشريط الجانبي الذكي لـ Oppo -->
+      <div class="smart-sidebar-handle" onclick="toggleSidebar()" title="الشريط الجانبي الذكي"></div>
+      <div class="smart-sidebar" id="smartSidebar">
+        <div style="font-size:1.3rem;cursor:pointer;" onclick="openApp('calc');toggleSidebar()">🧮</div>
+        <div style="font-size:1.3rem;cursor:pointer;" onclick="openApp('camera');toggleSidebar()">📷</div>
+        <div style="font-size:1.3rem;cursor:pointer;" onclick="openApp('settings');toggleSidebar()">⚙️</div>
+      </div>
+
+      <!-- مركز التحكم -->
       <div class="control-center" id="controlCenter">
+        <div class="cc-grid">
+          <div class="cc-tile active" onclick="this.classList.toggle('active')">📶</div>
+          <div class="cc-tile active" onclick="this.classList.toggle('active')">🔵</div>
+          <div class="cc-tile" onclick="this.classList.toggle('active')">✈️</div>
+          <div class="cc-tile" onclick="this.classList.toggle('active')">🔦</div>
+        </div>
         <span class="slider-label">🔆 السطوع</span>
         <input type="range" min="40" max="120" value="100" oninput="setBrightness(this.value)" />
         <button class="unlock-btn" style="width:100%" onclick="toggleControlCenter()">إغلاق</button>
       </div>
 
+      <!-- شاشة القفل -->
       <div class="lock-screen" id="lockScreen">
         <div>
           <div class="lock-time" id="lockTime">12:00</div>
@@ -367,32 +443,12 @@
         <button class="unlock-btn" onclick="unlockPhone()">⬆️ اضغط لفتح الهاتف</button>
       </div>
 
-      <div class="os-widget">
-        <div>
-          <div class="widget-time" id="widgetTime">12:00</div>
-          <div class="widget-sub" id="widgetOsName">Android</div>
-        </div>
-        <div style="font-size:1.8rem;">⛅</div>
-      </div>
+      <!-- منطقة الويدجت الديناميكية -->
+      <div class="widget-zone" id="widgetZone"></div>
+      <div id="searchZone"></div>
 
-      <div class="home-screen">
-        <div class="app-icon" onclick="openApp('settings')">
-          <div class="icon-box" style="background:#475569;">⚙️</div>
-          <span class="app-name">المواصفات</span>
-        </div>
-        <div class="app-icon" onclick="openApp('camera')">
-          <div class="icon-box" style="background:#1e293b;">📷</div>
-          <span class="app-name">الكاميرا</span>
-        </div>
-        <div class="app-icon" onclick="openApp('calc')">
-          <div class="icon-box" style="background:#f59e0b;">🧮</div>
-          <span class="app-name">الحاسبة</span>
-        </div>
-        <div class="app-icon" onclick="openApp('dialer')">
-          <div class="icon-box" style="background:#22c55e;">📞</div>
-          <span class="app-name">الهاتف</span>
-        </div>
-      </div>
+      <!-- شبكة التطبيقات الديناميكية -->
+      <div class="home-screen" id="homeScreen"></div>
 
       <div class="ios-search-pill">🔍 Search</div>
 
@@ -425,12 +481,80 @@
     let phones = [];
     let currentPhone = null;
 
+    // قوائم التطبيقات المختلفة لكل ماركة
+        const osApps = {
+      ios: [
+        { name: 'المواصفات', icon: '⚙️', bg: '#64748b', action: 'settings' },
+        { name: 'الكاميرا', icon: '📷', bg: '#1e293b', action: 'camera' },
+        { name: 'الصور', icon: '🌸', bg: '#f8fafc', action: 'demo' },
+        { name: 'App Store', icon: '🅰️', bg: '#2563eb', action: 'demo' },
+        { name: 'Safari', icon: '🧭', bg: '#38bdf8', action: 'demo' },
+        { name: 'الخرائط', icon: '🗺️', bg: '#10b981', action: 'demo' },
+        { name: 'الحاسبة', icon: '🧮', bg: '#f59e0b', action: 'calc' },
+        { name: 'الهاتف', icon: '📞', bg: '#22c55e', action: 'dialer' }
+      ],
+      samsung: [
+        { name: 'المواصفات', icon: '⚙️', bg: '#334155', action: 'settings' },
+        { name: 'Galaxy Store', icon: '🛍️', bg: '#ec4899', action: 'demo' },
+        { name: 'المعرض', icon: '🌺', bg: '#f43f5e', action: 'demo' },
+        { name: 'ملفاتي', icon: '📁', bg: '#f59e0b', action: 'demo' },
+        { name: 'الكاميرا', icon: '📷', bg: '#dc2626', action: 'camera' },
+        { name: 'Health', icon: '💚', bg: '#10b981', action: 'demo' },
+        { name: 'الحاسبة', icon: '🧮', bg: '#0ea5e9', action: 'calc' },
+        { name: 'الهاتف', icon: '📞', bg: '#22c55e', action: 'dialer' }
+      ],
+      oppo: [
+        { name: 'المواصفات', icon: '⚙️', bg: '#0f766e', action: 'settings' },
+        { name: 'App Market', icon: '🛒', bg: '#10b981', action: 'demo' },
+        { name: 'مدير الهاتف', icon: '🛡️', bg: '#059669', action: 'demo' },
+        { name: 'الألبوم', icon: '🖼️', bg: '#f59e0b', action: 'demo' },
+        { name: 'الكاميرا', icon: '📷', bg: '#1e293b', action: 'camera' },
+        { name: 'الموسيقى', icon: '🎵', bg: '#ef4444', action: 'demo' },
+        { name: 'الحاسبة', icon: '🧮', bg: '#f97316', action: 'calc' },
+        { name: 'الهاتف', icon: '📞', bg: '#22c55e', action: 'dialer' }
+      ],
+      xiaomi: [
+        { name: 'المواصفات', icon: '⚙️', bg: '#52525b', action: 'settings' },
+        { name: 'GetApps', icon: '🛍️', bg: '#f97316', action: 'demo' },
+        { name: 'الحماية', icon: '🛡️', bg: '#10b981', action: 'demo' },
+        { name: 'المعرض', icon: '🌅', bg: '#eab308', action: 'demo' },
+        { name: 'الكاميرا', icon: '📷', bg: '#18181b', action: 'camera' },
+        { name: 'الثيمات', icon: '🎨', bg: '#a855f7', action: 'demo' },
+        { name: 'الحاسبة', icon: '🧮', bg: '#f97316', action: 'calc' },
+        { name: 'الهاتف', icon: '📞', bg: '#22c55e', action: 'dialer' }
+      ],
+      huawei: [
+        { name: 'المواصفات', icon: '⚙️', bg: '#1e3a8a', action: 'settings' },
+        { name: 'AppGallery', icon: '👜', bg: '#dc2626', action: 'demo' },
+        { name: 'Petal Maps', icon: '📍', bg: '#2563eb', action: 'demo' },
+        { name: 'المعرض', icon: '🌻', bg: '#f59e0b', action: 'demo' },
+        { name: 'الكاميرا', icon: '📷', bg: '#0f172a', action: 'camera' },
+        { name: 'الموسيقى', icon: '🎧', bg: '#ec4899', action: 'demo' },
+        { name: 'الحاسبة', icon: '🧮', bg: '#f59e0b', action: 'calc' },
+        { name: 'الهاتف', icon: '📞', bg: '#22c55e', action: 'dialer' }
+      ],
+      pixel: [
+        { name: 'المواصفات', icon: '⚙️', bg: '#4f46e5', action: 'settings' },
+        { name: 'Play Store', icon: '▶️', bg: '#10b981', action: 'demo' },
+        { name: 'Chrome', icon: '🌐', bg: '#3b82f6', action: 'demo' },
+        { name: 'Photos', icon: '🌈', bg: '#f8fafc', action: 'demo' },
+        { name: 'الكاميرا', icon: '📷', bg: '#1e1b4b', action: 'camera' },
+        { name: 'Gmail', icon: '✉️', bg: '#ef4444', action: 'demo' },
+        { name: 'الحاسبة', icon: '🧮', bg: '#8b5cf6', action: 'calc' },
+        { name: 'الهاتف', icon: '📞', bg: '#22c55e', action: 'dialer' }
+      ]
+    };
+
+    function getTimeStr() {
+      return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    }
+
     function updateClock() {
-      const now = new Date();
-      const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
-      document.getElementById('statusTime').textContent = time;
-      document.getElementById('lockTime').textContent = time;
-      document.getElementById('widgetTime').textContent = time;
+      const t = getTimeStr();
+      document.getElementById('statusTime').textContent = t;
+      document.getElementById('lockTime').textContent = t;
+      const wt = document.getElementById('widgetTime');
+      if (wt) wt.textContent = t;
     }
     setInterval(updateClock, 1000);
     updateClock();
@@ -439,49 +563,77 @@
       .then(res => res.json())
       .then(data => {
         phones = data;
-        renderSelector();
+        document.getElementById('phoneSelector').innerHTML = phones.map((p, i) => `
+          <button class="phone-btn ${i === 0 ? 'active' : ''}" onclick="selectPhone(${i})">
+            ${p.name || 'هاتف ' + (i + 1)}
+          </button>
+        `).join('');
         selectPhone(0);
       })
       .catch(() => {
         document.getElementById('phoneSelector').innerHTML = '<span style="color:#f87171;">تعذر تحميل phones.json</span>';
       });
 
-    function renderSelector() {
-      document.getElementById('phoneSelector').innerHTML = phones.map((p, i) => `
-        <button class="phone-btn ${i === 0 ? 'active' : ''}" onclick="selectPhone(${i})">
-          ${p.name || 'هاتف ' + (i+1)}
-        </button>
-      `).join('');
+    function detectTheme(name) {
+      const n = (name || '').toLowerCase();
+      if (n.includes('iphone') || n.includes('apple')) return { key: 'ios', label: 'iOS (Apple)' };
+      if (n.includes('samsung') || n.includes('galaxy')) return { key: 'samsung', label: 'One UI (Samsung)' };
+      if (n.includes('oppo') || n.includes('realme') || n.includes('oneplus')) return { key: 'oppo', label: 'ColorOS (Oppo / OnePlus / Realme)' };
+      if (n.includes('xiaomi') || n.includes('redmi') || n.includes('poco')) return { key: 'xiaomi', label: 'HyperOS (Xiaomi / Redmi / Poco)' };
+      if (n.includes('huawei') || n.includes('honor')) return { key: 'huawei', label: 'HarmonyOS / MagicOS (Huawei / Honor)' };
+      if (n.includes('pixel') || n.includes('google')) return { key: 'pixel', label: 'Pixel UI (Google)' };
+      return { key: 'samsung', label: 'Android UI' };
     }
 
     function selectPhone(index) {
       currentPhone = phones[index];
       document.querySelectorAll('.phone-btn').forEach((b, i) => b.classList.toggle('active', i === index));
-      const name = (currentPhone.name || '').toLowerCase();
+
+      const theme = detectTheme(currentPhone.name);
+      const frame = document.getElementById('phoneFrame');
+      frame.className = 'phone-frame theme-' + theme.key;
+
+      document.getElementById('osBadge').textContent = 'الواجهة المعروضة: ' + theme.label;
       document.getElementById('lockPhoneName').textContent = currentPhone.name || 'PhoneinfoOS';
 
-      const frame = document.getElementById('phoneFrame');
-      const badge = document.getElementById('osBadge');
-      const widgetOs = document.getElementById('widgetOsName');
+      const wZone = document.getElementById('widgetZone');
+      const sZone = document.getElementById('searchZone');
+      const t = getTimeStr();
 
-      frame.classList.remove('theme-ios', 'theme-samsung', 'theme-oppo');
-
-      if (name.includes('iphone')) {
-        frame.classList.add('theme-ios');
-        badge.textContent = 'النظام المعروض: iOS (واجهة آيفون)';
-      } else if (name.includes('samsung')) {
-        frame.classList.add('theme-samsung');
-        badge.textContent = 'النظام المعروض: One UI (واجهة سامسونج)';
-        widgetOs.textContent = 'One UI';
-      } else if (name.includes('oppo')) {
-        frame.classList.add('theme-oppo');
-        badge.textContent = 'النظام المعروض: ColorOS (واجهة أوبو)';
-        widgetOs.textContent = 'ColorOS';
+      if (theme.key === 'ios') {
+        wZone.innerHTML = `
+          <div class="ios-widgets">
+            <div class="ios-w-card">
+              <span style="font-size:0.75rem;color:#fca5a5;">الأحد</span>
+              <span style="font-size:2.1rem;font-weight:300;">27</span>
+            </div>
+            <div class="ios-w-card">
+              <span style="font-size:0.75rem;">الطقس</span>
+              <span style="font-size:1.6rem;">22° ☀️</span>
+            </div>
+          </div>`;
+        sZone.innerHTML = '';
       } else {
-                frame.classList.add('theme-samsung');
-        badge.textContent = 'النظام المعروض: Android';
-        widgetOs.textContent = 'Android';
+        wZone.innerHTML = `
+          <div class="android-widget">
+            <div>
+              <div style="font-size:1.85rem;font-weight:300;" id="widgetTime">${t}</div>
+              <div style="font-size:0.74rem;opacity:0.85;">${theme.label}</div>
+            </div>
+            <div style="font-size:1.8rem;">⛅</div>
+          </div>`;
+        sZone.innerHTML = (theme.key === 'samsung' || theme.key === 'pixel')
+          ? `<div class="google-search-bar"><span>G  ابحث في Google...</span><span>🎤 📷</span></div>`
+          : '';
       }
+
+      const apps = osApps[theme.key] || osApps.samsung;
+      document.getElementById('homeScreen').innerHTML = apps.map(a => `
+        <div class="app-icon" onclick="openApp('${a.action}', '${a.name}')">
+          <div class="icon-box" style="background:${a.bg};">${a.icon}</div>
+          <span class="app-name">${a.name}</span>
+        </div>
+      `).join('');
 
       goHome();
       document.getElementById('lockScreen').classList.remove('unlocked');
@@ -489,13 +641,15 @@
 
     function unlockPhone() { document.getElementById('lockScreen').classList.add('unlocked'); }
     function toggleControlCenter() { document.getElementById('controlCenter').classList.toggle('open'); }
+    function toggleSidebar() { document.getElementById('smartSidebar').classList.toggle('open'); }
     function setBrightness(val) { document.getElementById('screen').style.filter = `brightness(${val}%)`; }
     function goHome() {
       document.getElementById('appWindow').classList.remove('open');
       document.getElementById('controlCenter').classList.remove('open');
+      document.getElementById('smartSidebar').classList.remove('open');
     }
 
-    function openApp(app) {
+    function openApp(app, title) {
       const win = document.getElementById('appWindow');
       if (app === 'settings') {
         const specs = Object.entries(currentPhone || {})
@@ -506,8 +660,8 @@
         win.innerHTML = `
           <div class="app-header">📷 الكاميرا</div>
           <div style="flex:1; background:#000; border-radius:16px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:20px;">
-            <span style="font-size:0.85rem; color:#94a3b8;">${currentPhone.camera || 'كاميرا احترافية'}</span>
-            <div style="font-size:3rem; opacity:0.3;">🎯</div>
+            <span style="font-size:0.84rem; color:#94a3b8;">${currentPhone.camera || 'كاميرا احترافية'}</span>
+            <div style="font-size:3rem; opacity:0.35;">🎯</div>
             <div style="display:flex; gap:10px;">
               <span style="background:#334155; padding:4px 10px; border-radius:99px; font-size:0.75rem;">0.5x</span>
               <span style="background:#f59e0b; color:#000; padding:4px 10px; border-radius:99px; font-size:0.75rem; font-weight:bold;">1x</span>
@@ -539,8 +693,15 @@
       } else if (app === 'dialer') {
         win.innerHTML = `
           <div class="app-header">📞 الهاتف</div>
-          <div style="text-align:center; padding:40px 0; font-size:1.3rem; color:#94a3b8;">
+          <div style="text-align:center; padding:40px 0; font-size:1.25rem; color:#94a3b8;">
             واجهة اتصال تفاعلية<br><span style="font-size:0.9rem;">${currentPhone.name || ''}</span>
+          </div>`;
+      } else {
+        win.innerHTML = `
+          <div class="app-header">${title || 'تطبيق'}</div>
+          <div style="text-align:center; padding:45px 10px; color:#94a3b8;">
+            تجربة واجهة <strong>${title || 'التطبيق'}</strong> على هاتف<br><br>
+            <span style="color:#38bdf8;font-size:1.1rem;">${currentPhone.name || ''}</span>
           </div>`;
       }
       win.classList.add('open');
@@ -561,4 +722,3 @@
   </script>
 </body>
 </html>
-
